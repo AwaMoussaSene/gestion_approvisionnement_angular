@@ -1,0 +1,53 @@
+<div class="container mt-4">
+  <h2>Nouvel approvisionnement</h2>
+
+  <form (ngSubmit)="enregistrer()" #form="ngForm">
+    <div>
+      <label>Date :</label>
+      <input type="date" [(ngModel)]="appro.date" name="date" required />
+    </div>
+
+    <div>
+      <label>Fournisseur :</label>
+      <input type="text" [(ngModel)]="appro.fournisseur" name="fournisseur" required />
+    </div>
+
+    <div>
+      <label>Référence :</label>
+      <input type="text" [(ngModel)]="appro.reference" name="reference" required />
+    </div>
+
+    <hr />
+
+    <h4>Articles</h4>
+    <div>
+      <input placeholder="Nom article" [(ngModel)]="article.nom" name="nom" />
+      <input type="number" placeholder="Quantité" [(ngModel)]="article.quantite" name="quantite" />
+      <input type="number" placeholder="Prix unitaire" [(ngModel)]="article.prixUnitaire" name="prixUnitaire" />
+      <button type="button" (click)="ajouterArticle()">Ajouter</button>
+    </div>
+
+    <table class="table mt-3">
+      <thead>
+        <tr>
+          <th>Article</th>
+          <th>Quantité</th>
+          <th>Prix unitaire</th>
+          <th>Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let art of appro.articles">
+          <td>{{ art.nom }}</td>
+          <td>{{ art.quantite }}</td>
+          <td>{{ art.prixUnitaire }}</td>
+          <td>{{ art.montant }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>Total : {{ appro.montantTotal }} FCFA</p>
+
+    <button type="submit" class="btn btn-primary">Enregistrer l'approvisionnement</button>
+  </form>
+</div>

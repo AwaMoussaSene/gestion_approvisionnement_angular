@@ -1,0 +1,29 @@
+<p>list works!</p>
+<div class="container mt-4">
+  <h2>Gestion des Approvisionnements</h2>
+
+  <button routerLink="/approvisionnements/create" class="btn btn-primary mb-3">
+    + Nouvel approvisionnement
+  </button>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Référence</th>
+        <th>Date</th>
+        <th>Fournisseur</th>
+        <th>Montant total</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of approvisionnements">
+        <td>{{ a.reference }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.fournisseur }}</td>
+        <td>{{ a.montantTotal | number }} FCFA</td>
+        <td>{{ a.statut }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
